@@ -1,0 +1,36 @@
+<h2>Villains</h2>
+
+<ul class="villains">
+  <li *ngFor="let villain of villains" (click)="onSelect(villain)">
+    <span>{{ villain.name }}</span>
+    <button (click)="delete(villain); $event.stopPropagation()">x</button>
+  </li>
+</ul>
+
+<div *ngIf="selectedVillain">
+  <h3>{{ selectedVillain.name | uppercase }} Details</h3>
+  <div>
+    <label>Id: </label>{{ selectedVillain.id }}
+  </div>
+  <form [formGroup]="villainForm" (ngSubmit)="update()">
+    <div>
+      <label>Name: </label>
+      <input formControlName="name" placeholder="name"/>
+    </div>
+    <div>
+      <label>Superpower:</label>
+      <input formControlName="superpower" placeholder="superpower"/>
+    </div>
+    <button type="submit">Update</button>
+  </form>
+</div>
+
+<div>
+  <form [formGroup]="villainForm" (ngSubmit)="add()">
+    <label>Villain name: </label>
+    <input formControlName="name" placeholder="name"/>
+    <label>Superpower:</label>
+    <input formControlName="superpower" placeholder="superpower"/>
+    <button type="submit">Add</button>
+  </form>
+</div>
